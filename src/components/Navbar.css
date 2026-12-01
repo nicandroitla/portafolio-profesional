@@ -1,0 +1,214 @@
+
+.main-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(8, 12, 22, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid #263449;
+}
+
+.navbar-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 80px;
+    padding: 0 8%;
+    gap: 30px;
+}
+
+/* Logo */
+
+.navbar-brand {
+    color: #f8fafc;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+    .navbar-brand span {
+        color: #818cf8;
+    }
+
+/* Navigation links */
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+    .navbar-links a {
+        position: relative;
+        color: #cbd5e1;
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+        padding: 10px 0;
+        transition: color 0.2s ease;
+    }
+
+        .navbar-links a:hover {
+            color: #a5b4fc;
+        }
+
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient( 90deg, #6366f1, #a78bfa );
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .navbar-links a:hover::after {
+            width: 100%;
+        }
+
+/* Mobile menu button */
+
+.navbar-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+    .navbar-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #f8fafc;
+        border-radius: 3px;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .navbar-toggle.is-open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .navbar-toggle.is-open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .navbar-toggle.is-open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Keyboard accessibility */
+
+    .main-navbar a:focus-visible,
+    .navbar-toggle:focus-visible {
+        outline: 2px solid #818cf8;
+        outline-offset: 5px;
+        border-radius: 4px;
+    }
+
+/* Section navigation offset */
+
+html {
+    scroll-padding-top: 100px;
+}
+
+.portfolio main section[id] {
+    scroll-margin-top: 0;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 850px) {
+    .navbar-container {
+        min-height: 72px;
+        padding: 0 6%;
+    }
+
+    .navbar-brand {
+        font-size: 24px;
+    }
+
+    .navbar-toggle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .navbar-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 18px 6% 24px;
+        background: #0b1120;
+        border-bottom: 1px solid #334155;
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+        max-height: calc(100dvh - 72px);
+        overflow-y: auto;
+    }
+
+        .navbar-links.is-open {
+            display: flex;
+            animation: navbarAppear 0.2s ease;
+        }
+
+        .navbar-links a {
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+            .navbar-links a:hover {
+                background: #1e293b;
+                color: #a5b4fc;
+            }
+
+            .navbar-links a::after {
+                display: none;
+            }
+
+    html {
+        scroll-padding-top: 92px;
+    }
+}
+
+@keyframes navbarAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .navbar-links,
+    .navbar-links a,
+    .navbar-links a::after,
+    .navbar-toggle span {
+        animation: none;
+        transition: none;
+    }
+}
