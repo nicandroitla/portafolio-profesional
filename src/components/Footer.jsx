@@ -1,8 +1,6 @@
 
 import './Footer.css'
 
-import './Footer.css'
-
 const currentYear = new Date().getFullYear()
 
 function Footer() {
@@ -12,6 +10,7 @@ function Footer() {
         { label: 'Sobre m\u00ed', href: '#sobre-mi' },
         { label: 'Habilidades', href: '#habilidades' },
         { label: 'Proyectos', href: '#proyectos' },
+        { label: 'Certificaciones', href: '#certificaciones' },
         { label: 'CV', href: '#cv' },
         { label: 'Contacto', href: '#contacto' }
     ]
@@ -85,6 +84,10 @@ function Footer() {
 
                     <a href="#proyectos">
                         Explorar proyectos &#8594;
+                    </a>
+
+                    <a href="#certificaciones">
+                        Ver certificaciones &#8594;
                     </a>
 
                     <a href="#cv">

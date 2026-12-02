@@ -10,6 +10,7 @@ function Navbar() {
         { label: 'Sobre m\u00ed', href: '#sobre-mi' },
         { label: 'Habilidades', href: '#habilidades' },
         { label: 'Proyectos', href: '#proyectos' },
+        { label: 'Certificaciones', href: '#certificaciones' },
         { label: 'CV', href: '#cv' },
         { label: 'Contacto', href: '#contacto' }
     ]

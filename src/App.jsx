@@ -3,6 +3,7 @@ import './App.css'
 import './animations.css'
 
 import Projects from './components/Projects'
+import Certifications from './components/Certifications'
 import Resume from './components/Resume'
 import Contact from './components/Contact'
 import About from './components/About'
@@ -116,6 +117,10 @@ function App() {
 
                 <div className="reveal">
                     <Projects />
+                </div>
+
+                <div className="reveal">
+                    <Certifications />
                 </div>
 
                 <div className="reveal">
