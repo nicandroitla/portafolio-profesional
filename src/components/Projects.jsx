@@ -12,6 +12,54 @@ const categories = [
     'Backend y l\u00f3gica'
 ]
 
+const categoryStyles = {
+    'Desarrollo web': 'web',
+    'Desarrollo m\u00f3vil': 'mobile',
+    'Bases de datos': 'database',
+    'Backend y l\u00f3gica': 'backend'
+}
+
+function ProjectIcon({ type }) {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            {type === 'web' ? (
+                <>
+                    <rect x="2" y="3" width="20" height="18" rx="3" />
+                    <path d="M2 8h20" />
+                    <path d="m9 12-3 3 3 3" />
+                    <path d="m15 12 3 3-3 3" />
+                </>
+            ) : type === 'mobile' ? (
+                <>
+                    <rect x="6" y="2" width="12" height="20" rx="3" />
+                    <path d="M10 5h4" />
+                    <path d="M11 18h2" />
+                </>
+            ) : type === 'database' ? (
+                <>
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M3 5v14c0 4 18 4 18 0V5" />
+                    <path d="M3 12c0 4 18 4 18 0" />
+                </>
+            ) : (
+                <>
+                    <rect x="2" y="3" width="20" height="18" rx="3" />
+                    <path d="m6 9 4 4-4 4" />
+                    <path d="M13 17h5" />
+                </>
+            )}
+        </svg>
+    )
+}
+
 function Projects() {
     const [category, setCategory] = useState('Todos')
     const [showAll, setShowAll] = useState(false)
@@ -50,8 +98,7 @@ function Projects() {
                     <button
                         key={item}
                         type="button"
-                        className={`filter-button ${category === item ? 'active' : ''
-                            }`}
+                        className={`filter-button ${category === item ? 'active' : ''}`}
                         aria-pressed={category === item}
                         onClick={() => {
                             setCategory(item)
@@ -79,9 +126,39 @@ function Projects() {
                                     loading="lazy"
                                 />
                             ) : (
-                                <div className="project-placeholder">
-                                    <span>{'</>'}</span>
-                                    <small>{project.category}</small>
+                                <div
+                                    className={`project-cover cover-${categoryStyles[project.category] || 'backend'}`}
+                                >
+                                    <div className="cover-grid"></div>
+
+                                    <div className="cover-glow"></div>
+
+                                    <div className="cover-content">
+
+                                        <div className="cover-icon">
+                                            <ProjectIcon
+                                                type={categoryStyles[project.category]}
+                                            />
+                                        </div>
+
+                                        <span className="cover-category">
+                                            {project.category}
+                                        </span>
+
+                                        <div className="cover-technologies">
+
+                                            {project.technologies
+                                                .slice(0, 3)
+                                                .map(technology => (
+                                                    <span key={technology}>
+                                                        {technology}
+                                                    </span>
+                                                ))}
+
+                                        </div>
+
+                                    </div>
+
                                 </div>
                             )}
 
